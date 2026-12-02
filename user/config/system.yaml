@@ -1,0 +1,33 @@
+absolute_urls: false
+timezone: 'Asia/Tehran'
+default_locale: 'fa_IR'
+param_sep: ':'
+force_ssl: true
+force_lowercase_urls: true
+home:
+  alias: '/home'
+  hide_in_urls: false
+pages:
+  theme: 'shirazearth'
+  order:
+    by: default
+    dir: asc
+  list:
+    count: 20
+  markdown:
+    extra: true
+languages:
+  supported:
+    - fa
+    - en
+  default_lang: fa
+  include_default_lang: false
+  translations: true
+cache:
+  enabled: true
+twig:
+  cache: true
+  auto_reload: true
+assets:
+  css_minify: true
+  js_minify: true

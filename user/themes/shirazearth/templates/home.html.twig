@@ -1,0 +1,196 @@
+{% extends 'partials/base.html.twig' %}
+{% import 'partials/icons.html.twig' as svg %}
+
+{% block content %}
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">{{ page.header.hero.badge }}</span>
+        <h1>{{ page.header.hero.title }}</h1>
+        <p>{{ page.header.hero.subtitle }}</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="{{ base_url_relative }}/services/cost-estimator">برآورد هزینه و مشاوره</a>
+          <a class="btn btn-outline" href="{{ base_url_relative }}/store">مشاهده تجهیزات ارتینگ</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-item"><strong>تاییدیه رسمی</strong><span>مورد تایید وزارت کار</span></div>
+          <div class="metric-item"><strong>تجهیزات استاندارد</strong><span>OBO، کیوریتسو و مس خالص</span></div>
+          <div class="metric-item"><strong>پوشش کامل</strong><span>شیراز، فارس و جنوب کشور</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="تصویرسازی مهندسی سیستم ارتینگ و صاعقه‌گیر">
+        <svg viewBox="0 0 480 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="340" rx="14" fill="#F8FAFC"/>
+          <circle cx="380" cy="64" r="36" fill="#FFF7ED"/>
+          <path d="M385 38L364 68H380L373 94L398 62H382L385 38Z" fill="#EA580C"/>
+          <rect x="130" y="95" width="160" height="135" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+          <rect x="152" y="120" width="28" height="24" rx="4" fill="#E2E8F0"/>
+          <rect x="196" y="120" width="28" height="24" rx="4" fill="#E2E8F0"/>
+          <rect x="240" y="120" width="28" height="24" rx="4" fill="#E2E8F0"/>
+          <rect x="152" y="160" width="28" height="24" rx="4" fill="#E2E8F0"/>
+          <rect x="196" y="160" width="28" height="24" rx="4" fill="#E2E8F0"/>
+          <rect x="240" y="160" width="28" height="24" rx="4" fill="#E2E8F0"/>
+          <line x1="210" y1="45" x2="210" y2="95" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="210" cy="42" r="6" fill="#EA580C"/>
+          <path d="M210 95H310V230H350V275" stroke="#EA580C" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round"/>
+          <line x1="30" y1="230" x2="450" y2="230" stroke="#0F172A" stroke-width="2.5"/>
+          <rect x="30" y="232" width="420" height="88" rx="6" fill="#F1F5F9"/>
+          <rect x="330" y="255" width="40" height="44" rx="4" fill="#FED7AA" stroke="#EA580C" stroke-width="2"/>
+          <line x1="350" y1="230" x2="350" y2="275" stroke="#EA580C" stroke-width="3"/>
+          <line x1="90" y1="248" x2="90" y2="272" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="72" y1="272" x2="108" y2="272" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="78" y1="281" x2="102" y2="281" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="85" y1="290" x2="95" y2="290" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="44" y="42" width="122" height="32" rx="16" fill="#ECFDF5" stroke="#A7F3D0"/>
+          <circle cx="62" cy="58" r="5" fill="#059669"/>
+          <rect x="76" y="54" width="72" height="8" rx="4" fill="#059669" opacity="0.7"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>خدمات تخصصی ارتینگ و ایمنی برق</h2>
+          <p>از طراحی و برآورد هزینه تا اجرا، تست و صدور تاییدیه رسمی</p>
+        </div>
+        <a href="{{ base_url_relative }}/services">همه خدمات ←</a>
+      </div>
+      <div class="grid-3">
+        {% for srv in page.header.featured_services %}
+          <article class="card">
+            <div class="card-icon">{{ svg.icon(srv.icon) }}</div>
+            <h3><a href="{{ base_url_relative }}{{ srv.url }}">{{ srv.title }}</a></h3>
+            <ul class="card-list">
+              {% for item in srv.items %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>تجهیزات و فروشگاه آنلاین</h2>
+          <p>تامین مستقیم اقلام استاندارد چاه ارت، صاعقه‌گیر و تجهیزات اندازه‌گیری</p>
+        </div>
+        <a href="{{ base_url_relative }}/store">مشاهده فروشگاه ←</a>
+      </div>
+      <div class="grid-4">
+        {% for cat in page.header.store_categories %}
+          <article class="card">
+            <div class="card-icon">{{ svg.icon(cat.icon) }}</div>
+            <h3><a href="{{ base_url_relative }}{{ cat.url }}">{{ cat.title }}</a></h3>
+            <div class="card-tags">
+              {% for item in cat.items %}
+                <span class="tag">{{ item }}</span>
+              {% endfor %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>مقالات و راهنمای فنی</h2>
+          <p>آموزش‌های کاربردی و آیین‌نامه‌های استاندارد اتصال به زمین</p>
+        </div>
+        <a href="{{ base_url_relative }}/articles">آرشیو مقالات ←</a>
+      </div>
+      <div class="grid-4">
+        {% for art in page.header.featured_articles %}
+          <article class="card">
+            <div class="card-icon">{{ svg.icon('doc') }}</div>
+            <h3><a href="{{ base_url_relative }}{{ art.url }}">{{ art.title }}</a></h3>
+            <ul class="card-list">
+              {% for item in art.items %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>بخشی از سوابق و پروژه‌ها</h2>
+          <p>همکاری با مراکز صنعتی، درمانی، اداری و نیروگاهی</p>
+        </div>
+        <a href="{{ base_url_relative }}/projects/execution-and-sales">مشاهده همه سوابق ←</a>
+      </div>
+      <div class="grid-3">
+        {% for proj in page.header.featured_projects %}
+          <div class="project-card">
+            <span class="project-dot"></span>
+            <span>{{ proj }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      <div class="dark-card">
+        <h3>ارتباط مستقیم با دفتر شیراز ارت</h3>
+        <p style="color:#cbd5e1; margin:0;">برای مشاوره فنی، هماهنگی بازدید یا استعلام قیمت روز تجهیزات با ما در تماس باشید.</p>
+        <ul class="contact-list">
+          <li><span>تلفن دفتر</span><a href="tel:{{ site.contact.phone_intl }}" dir="ltr">{{ site.contact.phone }}</a></li>
+          <li><span>واتساپ و ثبت سفارش</span><a href="https://wa.me/{{ site.contact.whatsapp_intl }}" target="_blank" rel="noopener" dir="ltr">{{ site.contact.whatsapp }}</a></li>
+          <li><span>ایمیل</span><a href="mailto:{{ site.contact.email }}" dir="ltr">{{ site.contact.email }}</a></li>
+          <li><span>آدرس</span><span>{{ site.contact.address }}</span></li>
+        </ul>
+      </div>
+
+      <div class="cert-card">
+        <span class="cert-badge">
+          {{ svg.icon('cert') }}
+          <span>مجوز رسمی وزارت کار</span>
+        </span>
+        <h3 style="margin:0 0 12px; font-size:20px;">{{ site.certificate.title }}</h3>
+        <p style="color:var(--ink-secondary); margin:0 0 20px;">{{ site.certificate.text }}</p>
+        <a class="btn btn-outline" style="width:fit-content;" href="{{ base_url_relative }}/services/confirmation">درخواست صدور تاییدیه چاه ارت</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="feedback-box">
+        <h3 style="margin:0 0 6px;">دیدگاه یا پرسش فنی خود را ثبت کنید</h3>
+        <p style="margin:0 0 14px; color:var(--ink-muted); font-size:14px;">اطلاعات تماس شما محرمانه می‌ماند و منتشر نخواهد شد.</p>
+        <form id="reviewForm">
+          <div class="rating-pills">
+            <label><input type="radio" name="rating" value="100" checked /> عالی</label>
+            <label><input type="radio" name="rating" value="75" /> خوب</label>
+            <label><input type="radio" name="rating" value="50" /> معمولی</label>
+            <label><input type="radio" name="rating" value="25" /> ضعیف</label>
+          </div>
+          <textarea class="input" rows="3" placeholder="دیدگاه یا سوال خود را بنویسید..." required></textarea>
+          <div class="form-row">
+            <input class="input" type="text" placeholder="نام (اختیاری)" />
+            <input class="input" type="text" placeholder="شماره تماس یا ایمیل (اختیاری)" />
+          </div>
+          <button type="submit" class="btn btn-primary">ارسال دیدگاه</button>
+          <p id="reviewMessage" style="margin:10px 0 0; font-size:14px; font-weight:600;"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+{% endblock %}

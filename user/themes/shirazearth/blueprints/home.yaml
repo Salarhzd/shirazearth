@@ -1,0 +1,23 @@
+title: صفحه اصلی شیراز ارت
+'@extends':
+  type: default
+  context: blueprints://pages
+form:
+  fields:
+    tabs:
+      type: tabs
+      active: 1
+      fields:
+        hero:
+          type: tab
+          title: بخش هیرو
+          fields:
+            header.hero.badge:
+              type: text
+              label: برچسب بالای تیتر
+            header.hero.title:
+              type: text
+              label: تیتر اصلی
+            header.hero.subtitle:
+              type: textarea
+              label: توضیحات زیر تیتر

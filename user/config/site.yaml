@@ -1,0 +1,33 @@
+title: 'شیراز ارت'
+tagline: 'مهندسی سیستم‌های ارتینگ، صاعقه‌گیر و ایمنی برق'
+default_lang: fa
+author:
+  name: 'گروه فنی مهندسی شیراز ارت'
+  email: 'info@earthshiraz.ir'
+taxonomies: [category, tag]
+metadata:
+  description: 'شیراز ارت: طراحی، اجرا، تست، صدور تاییدیه وزارت کار و تامین تجهیزات استاندارد چاه ارت و صاعقه‌گیر در شیراز و استان فارس.'
+  keywords: 'شیراز ارت,چاه ارت شیراز,تاییدیه چاه ارت,تست چاه ارت,تجهیزات ارتینگ,صاعقه گیر الکترونیکی,سرج ارستر OBO'
+domain: 'https://earthshiraz.ir'
+en_domain: 'https://en.earthshiraz.ir'
+contact:
+  phone: '071-32300000'
+  phone_intl: '+987132300000'
+  fax: '071-32300001'
+  whatsapp: '09170000000'
+  whatsapp_intl: '989170000000'
+  email: 'info@earthshiraz.ir'
+  address: 'شیراز، بلوار کریمخان زند، مجتمع تجاری مهندسی، طبقه دوم، واحد ۶۰'
+social:
+  instagram: 'https://www.instagram.com/earthshiraz'
+  aparat: 'https://www.aparat.com/earthshiraz'
+  telegram: 'https://t.me/earthshiraz'
+  linkedin: 'https://www.linkedin.com/company/earthshiraz'
+  virgool: 'https://virgool.io/@earthshiraz'
+notice:
+  enabled: true
+  text: 'به دلیل نوسان قیمت بازار، پیش از ثبت سفارش نهایی از طریق واتساپ یا تماس تلفنی استعلام قیمت بگیرید.'
+about_short: 'گروه فنی مهندسی شیراز ارت با تکیه بر دانش فنی و تجهیزات کالیبره، مجری تخصصی طراحی، اجرا، تست، صدور تاییدیه و تامین اقلام استاندارد ارتینگ و صاعقه‌گیر در شیراز و جنوب کشور است.'
+certificate:
+  title: 'پروانه صلاحیت مشاوره فنی و خدمات ایمنی'
+  text: 'دارای مجوز رسمی فعالیت به عنوان مشاور حفاظت فنی و خدمات ایمنی در زمینه ایمنی برق، مطابق با آیین‌نامه شورای عالی حفاظت فنی و قانون کار جمهوری اسلامی ایران.'

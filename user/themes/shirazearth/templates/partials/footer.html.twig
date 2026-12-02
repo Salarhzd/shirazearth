@@ -1,0 +1,32 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>{{ site.title }}</h4>
+        <p>{{ site.about_short }}</p>
+      </div>
+      <div>
+        <h4>دسترسی سریع</h4>
+        <ul>
+          <li><a href="{{ base_url_relative }}/services/cost-estimator">برآورد هزینه چاه ارت</a></li>
+          <li><a href="{{ base_url_relative }}/services/confirmation">تاییدیه چاه ارت وزارت کار</a></li>
+          <li><a href="{{ base_url_relative }}/services/test">تست مقاومت زمین</a></li>
+          <li><a href="{{ base_url_relative }}/store">فروشگاه تجهیزات ارتینگ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ارتباط و شبکه‌ها</h4>
+        <ul>
+          <li><a href="tel:{{ site.contact.phone_intl }}" dir="ltr">{{ site.contact.phone }}</a></li>
+          <li><a href="https://wa.me/{{ site.contact.whatsapp_intl }}" target="_blank" rel="noopener">واتساپ: {{ site.contact.whatsapp }}</a></li>
+          <li><a href="{{ site.social.instagram }}" target="_blank" rel="noopener">اینستاگرام</a> · <a href="{{ site.social.telegram }}" target="_blank" rel="noopener">تلگرام</a> · <a href="{{ site.social.aparat }}" target="_blank" rel="noopener">آپارات</a></li>
+          <li><a href="{{ base_url_relative }}/admin">پنل مدیریت</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; {{ "now"|date("Y") }} {{ site.title }} — تمامی حقوق محفوظ است.</span>
+      <span dir="ltr">earthshiraz.ir</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,24 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block content %}
+  <div class="container">
+    <div class="page-card">
+      <h1>{{ page.title }}</h1>
+      <div class="grid-2">
+        <div class="dark-card">
+          <h3>اطلاعات تماس شیراز ارت</h3>
+          <ul class="contact-list">
+            <li><span>تلفن</span><a href="tel:{{ site.contact.phone_intl }}" dir="ltr">{{ site.contact.phone }}</a></li>
+            <li><span>واتساپ</span><a href="https://wa.me/{{ site.contact.whatsapp_intl }}" dir="ltr">{{ site.contact.whatsapp }}</a></li>
+            <li><span>ایمیل</span><a href="mailto:{{ site.contact.email }}" dir="ltr">{{ site.contact.email }}</a></li>
+            <li><span>آدرس</span><span>{{ site.contact.address }}</span></li>
+          </ul>
+        </div>
+        <div>
+          {{ page.content|raw }}
+          {% include "forms/form.html.twig" ignore missing %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block content %}
+  <div class="container">
+    <article class="page-card">
+      <h1>{{ page.title }}</h1>
+      <div>{{ page.content|raw }}</div>
+      <div style="margin-top:24px;">
+        <a class="btn btn-whatsapp" href="https://wa.me/{{ site.contact.whatsapp_intl }}" target="_blank" rel="noopener">ارسال لیست اقلام در واتساپ برای استعلام قیمت</a>
+      </div>
+    </article>
+  </div>
+{% endblock %}
