@@ -16,10 +16,11 @@ pages:
     count: 20
   markdown:
     extra: true
+  redirect_default_route: true
+  redirect_trailing_slash: true
 languages:
   supported:
     - fa
-    - en
   default_lang: fa
   include_default_lang: false
   translations: true
@@ -27,7 +28,10 @@ cache:
   enabled: true
 twig:
   cache: true
-  auto_reload: true
+  debug: false
+  auto_reload: false
 assets:
+  css_pipeline: true
   css_minify: true
+  js_pipeline: true
   js_minify: true

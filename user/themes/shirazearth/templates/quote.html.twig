@@ -2,10 +2,16 @@
 
 {% block content %}
 <div class='container'>
-  <div class='page-card' style='max-width:720px;margin-left:auto;margin-right:auto'>
+  <div class='page-card page-narrow'>
     <h1>{{ page.title }}</h1>
     <p style='color:var(--ink-secondary)'>{{ page.content|striptags }}</p>
     {% include 'forms/form.html.twig' ignore missing %}
+    {% if not page.header.form %}
+      <div class='cta-actions'>
+        <a class='btn btn-whatsapp' href='https://wa.me/{{ site.contact.whatsapp_intl }}?text={{ 'سلام، درخواست پیش‌فاکتور دارم.'|url_encode }}' target='_blank' rel='noopener'>درخواست در واتساپ</a>
+        <a class='btn btn-outline' href='tel:{{ site.contact.phone_intl }}'>تماس تلفنی</a>
+      </div>
+    {% endif %}
   </div>
 </div>
 {% endblock %}

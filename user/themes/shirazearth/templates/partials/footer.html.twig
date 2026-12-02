@@ -10,6 +10,7 @@
 .quick-form input,.quick-form select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;margin-bottom:10px;background:#fff}
 .quick-form .msg{font-size:13px;margin:8px 0 0;color:#b91c1c}
 .site-footer{margin-top:0}
+.trust-badges{margin-top:14px}
 .sticky-cta{display:none}
 @media(max-width:768px){.cta-grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.floating-wa{display:none}body{padding-bottom:64px}.sticky-cta{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;bottom:0;right:0;left:0;z-index:950;background:#fff;border-top:1px solid var(--border)}.sticky-cta a{padding:14px 4px;text-align:center;font-size:13px;font-weight:700;color:var(--ink)}.sticky-cta a.wa{background:var(--emerald);color:#fff}}
 </style>
@@ -27,9 +28,9 @@
       </ol>
     </div>
     <form id='quickForm' class='quick-form' novalidate>
-      <input name='fullname' placeholder='نام و نام خانوادگی' required>
-      <input name='phone' inputmode='tel' placeholder='شماره موبایل (۰۹...)' required>
-      <select name='service'>
+      <input name='fullname' placeholder='نام و نام خانوادگی' aria-label='نام و نام خانوادگی' autocomplete='name' required>
+      <input name='phone' inputmode='tel' placeholder='شماره موبایل (۰۹...)' aria-label='شماره موبایل' autocomplete='tel' required>
+      <select name='service' aria-label='نوع درخواست'>
         <option>خرید تجهیزات ارتینگ</option>
         <option>اجرای چاه ارت</option>
         <option>تست و تاییدیه چاه ارت</option>
@@ -37,7 +38,7 @@
         <option>سرج ارستر</option>
       </select>
       <button class='btn btn-primary' style='width:100%' type='submit'>دریافت پیش‌فاکتور در واتساپ</button>
-      <p class='msg'></p>
+      <p class='msg' role='alert'></p>
     </form>
   </div>
 </section>
@@ -48,28 +49,49 @@
       <div>
         <h4>{{ site.title }}</h4>
         <p>{{ site.about_short }}</p>
+        {% if site.enamad_html %}<div class='trust-badges'>{{ site.enamad_html|raw }}</div>{% endif %}
       </div>
       <div>
-        <h4>دسترسی سریع</h4>
+        <h4>خدمات</h4>
         <ul>
+          <li><a href='{{ base_url_relative }}/services/confirmation'>تاییدیه چاه ارت در شیراز</a></li>
+          <li><a href='{{ base_url_relative }}/services/test'>تست چاه ارت</a></li>
+          <li><a href='{{ base_url_relative }}/services/under-two-ohm'>اجرای چاه ارت زیر ۲ اهم</a></li>
           <li><a href='{{ base_url_relative }}/services/cost-estimator'>برآورد هزینه چاه ارت</a></li>
-          <li><a href='{{ base_url_relative }}/services/confirmation'>تاییدیه چاه ارت وزارت کار</a></li>
-          <li><a href='{{ base_url_relative }}/store'>فروشگاه تجهیزات ارتینگ</a></li>
-          <li><a href='{{ base_url_relative }}/quote'>درخواست پیش‌فاکتور</a></li>
+          <li><a href='{{ base_url_relative }}/services/ev-earthing'>ارت خودرو برقی</a></li>
+          <li><a href='{{ base_url_relative }}/services/ev-charging-cost'>هزینه شارژر خودرو برقی</a></li>
+          <li><a href='{{ base_url_relative }}/services/rod-equipment'>ارت میله راد</a></li>
+          <li><a href='{{ base_url_relative }}/services/lightning-rod-equipment'>نصب صاعقه‌گیر</a></li>
         </ul>
       </div>
       <div>
-        <h4>ارتباط و شبکه‌ها</h4>
+        <h4>فروشگاه و مطالب</h4>
+        <ul>
+          <li><a href='{{ base_url_relative }}/store/earthing-equipment'>تجهیزات چاه ارت</a></li>
+          <li><a href='{{ base_url_relative }}/store/lightning-rod'>صاعقه‌گیر</a></li>
+          <li><a href='{{ base_url_relative }}/store/earth-tester'>ارت تستر</a></li>
+          <li><a href='{{ base_url_relative }}/store/surge-arrester'>سرج ارستر</a></li>
+          <li><a href='{{ base_url_relative }}/store/cadweld'>جوش کدولد</a></li>
+          <li><a href='{{ base_url_relative }}/store/electrical-safety'>تجهیزات ایمنی برق</a></li>
+          <li><a href='{{ base_url_relative }}/articles'>مقالات آموزشی</a></li>
+          <li><a href='{{ base_url_relative }}/projects'>سوابق و پروژه‌ها</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ارتباط با ما</h4>
         <ul>
           <li><a href='tel:{{ site.contact.phone_intl }}' dir='ltr'>{{ site.contact.phone }}</a></li>
           <li><a href='https://wa.me/{{ site.contact.whatsapp_intl }}' target='_blank' rel='noopener'>واتساپ: {{ site.contact.whatsapp }}</a></li>
-          <li><a href='{{ site.social.instagram }}' target='_blank' rel='noopener'>اینستاگرام</a> · <a href='{{ site.social.telegram }}' target='_blank' rel='noopener'>تلگرام</a> · <a href='{{ site.social.aparat }}' target='_blank' rel='noopener'>آپارات</a></li>
+          <li><a href='mailto:{{ site.contact.email }}' dir='ltr'>{{ site.contact.email }}</a></li>
+          <li>{{ site.contact.address }}</li>
+          {% set socials = [{'n': 'اینستاگرام', 'u': site.social.instagram}, {'n': 'تلگرام', 'u': site.social.telegram}, {'n': 'آپارات', 'u': site.social.aparat}, {'n': 'لینکدین', 'u': site.social.linkedin}, {'n': 'ویرگول', 'u': site.social.virgool}] %}
+          {% for s in socials %}{% if s.u %}<li><a href='{{ s.u }}' target='_blank' rel='noopener'>{{ s.n }}</a></li>{% endif %}{% endfor %}
         </ul>
       </div>
     </div>
     <div class='footer-bottom'>
       <span>&copy; {{ 'now'|date('Y') }} {{ site.title }} — تمامی حقوق محفوظ است.</span>
-      <span dir='ltr'>earthshiraz.ir</span>
+      <span><a href='{{ base_url_relative }}/contact'>تماس با ما</a> · <a href='{{ base_url_relative }}/sitemap.xml'>نقشه سایت</a></span>
     </div>
   </div>
 </footer>

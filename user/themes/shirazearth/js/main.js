@@ -19,7 +19,16 @@ document.addEventListener('DOMContentLoaded', function () {
   var menuBtn = document.getElementById('menuToggle');
   var mainNav = document.getElementById('mainNav');
   if (menuBtn && mainNav) {
-    menuBtn.addEventListener('click', function () { mainNav.classList.toggle('open'); });
+    menuBtn.addEventListener('click', function () {
+      var open = mainNav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mainNav.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a')) {
+        mainNav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
   }
 
   var form = document.getElementById('reviewForm');
@@ -27,8 +36,18 @@ document.addEventListener('DOMContentLoaded', function () {
   if (form && msg) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      msg.textContent = 'دیدگاه شما با موفقیت ثبت شد. سپاس از همراهی شما با شیراز ارت.';
-      msg.style.color = '#059669';
+      var wa = form.getAttribute('data-wa') || '';
+      var picked = form.querySelector('input[name=rating]:checked');
+      var rating = picked && picked.parentNode ? picked.parentNode.textContent.trim() : '';
+      var text = 'دیدگاه/پرسش از سایت شیراز ارت' +
+        (rating ? '\nامتیاز: ' + rating : '') +
+        '\nمتن: ' + form.message.value +
+        (form.fullname.value ? '\nنام: ' + form.fullname.value : '') +
+        (form.contact.value ? '\nراه تماس: ' + form.contact.value : '');
+      if (window.seTrack) window.seTrack('generate_lead', { lead_source: 'home_feedback' });
+      window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(text), '_blank');
+      msg.textContent = 'واتساپ برای ارسال پیام شما باز شد.';
+      msg.style.color = '#047857';
       form.reset();
     });
   }

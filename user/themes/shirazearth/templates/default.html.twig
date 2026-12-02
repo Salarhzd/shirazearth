@@ -1,24 +1,26 @@
 {% extends 'partials/base.html.twig' %}
 
 {% block content %}
-<div class="container">
-  <article class="page-card">
+<div class='container'>
+  {% if crumbs is defined and not page.home %}
+    <nav class='breadcrumb' aria-label='مسیر صفحه'>
+      <a href='{{ home_url }}'>صفحه اصلی</a>{% for c in crumbs %} / <a href='{{ c.url }}'>{{ c.name }}</a>{% endfor %} / <span>{{ page_menu }}</span>
+    </nav>
+  {% endif %}
+
+  <article class='page-card'>
     <h1>{{ page.title }}</h1>
 
     {% if page.header.cta %}
-      <div class="cta-banner">
-        <div class="cta-banner-copy">
-          <strong class="cta-banner-title">{{ page.header.cta.title }}</strong>
-          <span class="cta-banner-sub">{{ page.header.cta.subtitle }}</span>
+      <div class='cta-banner'>
+        <div class='cta-banner-copy'>
+          <strong class='cta-banner-title'>{{ page.header.cta.title }}</strong>
+          <span class='cta-banner-sub'>{{ page.header.cta.subtitle }}</span>
         </div>
-        <div class="cta-actions">
-          {% if site.whatsapp %}
-            <a class="btn btn-whatsapp" href="https://wa.me/{{ site.whatsapp|replace({'+':'', ' ':''}) }}?text={{ page.header.cta.whatsapp_text|default(page.title)|url_encode }}" target="_blank" rel="noopener">ارسال عکس در واتساپ</a>
-          {% endif %}
-          {% if site.phone %}
-            <a class="btn btn-outline" href="tel:{{ site.phone }}">تماس مستقیم</a>
-          {% endif %}
-          <a class="btn btn-primary" href="{{ base_url_relative }}/quote">درخواست پیش‌فاکتور</a>
+        <div class='cta-actions'>
+          <a class='btn btn-whatsapp' href='https://wa.me/{{ site.contact.whatsapp_intl }}?text={{ page.header.cta.whatsapp_text|default(page.title)|url_encode }}' target='_blank' rel='noopener'>ارسال عکس در واتساپ</a>
+          <a class='btn btn-outline' href='tel:{{ site.contact.phone_intl }}'>تماس مستقیم</a>
+          <a class='btn btn-primary' href='{{ base_url_relative }}/quote' data-track='service_top_quote'>درخواست پیش‌فاکتور</a>
         </div>
       </div>
     {% endif %}
@@ -26,47 +28,33 @@
     <div>{{ page.content|raw }}</div>
 
     {% if page.header.faqs %}
-      <section class="faq-section">
+      <section class='faq-section'>
         <h2>سوالات متداول</h2>
         {% for faq in page.header.faqs %}
-          <details class="faq-item" {{ loop.first ? 'open' : '' }}>
+          <details class='faq-item' {{ loop.first ? 'open' : '' }}>
             <summary>{{ faq.q }}</summary>
             <p>{{ faq.a }}</p>
           </details>
         {% endfor %}
       </section>
 
-      <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {% for faq in page.header.faqs %}
-          {
-            "@type": "Question",
-            "name": {{ faq.q|json_encode|raw }},
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": {{ faq.a|json_encode|raw }}
-            }
-          }{{ not loop.last ? ',' : '' }}
-          {% endfor %}
-        ]
-      }
-      </script>
+      {% set faq_items = [] %}
+      {% for faq in page.header.faqs %}
+        {% set faq_items = faq_items|merge([{'@type': 'Question', 'name': faq.q, 'acceptedAnswer': {'@type': 'Answer', 'text': faq.a}}]) %}
+      {% endfor %}
+      {% set faq_ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': faq_items} %}
+      <script type='application/ld+json'>{{ faq_ld|json_encode(320)|raw }}</script>
     {% endif %}
 
     {% if page.header.cta %}
-      <div class="cta-banner cta-banner--dark">
-        <div class="cta-banner-copy">
-          <strong class="cta-banner-title">{{ page.header.cta.bottom_title|default('همین امروز هماهنگ کنید') }}</strong>
-          <span class="cta-banner-sub">{{ page.header.cta.bottom_subtitle|default('عکس تابلو برق یا محل پروژه را در واتساپ بفرستید تا همان روز برآورد هزینه و زمان بازدید اعلام شود.') }}</span>
+      <div class='cta-banner cta-banner--dark'>
+        <div class='cta-banner-copy'>
+          <strong class='cta-banner-title'>{{ page.header.cta.bottom_title|default('همین امروز هماهنگ کنید') }}</strong>
+          <span class='cta-banner-sub'>{{ page.header.cta.bottom_subtitle|default('عکس تابلو برق یا محل پروژه را در واتساپ بفرستید تا همان روز برآورد هزینه و زمان بازدید اعلام شود.') }}</span>
         </div>
-        <div class="cta-actions">
-          {% if site.whatsapp %}
-            <a class="btn btn-whatsapp" href="https://wa.me/{{ site.whatsapp|replace({'+':'', ' ':''}) }}?text={{ page.header.cta.whatsapp_text|default(page.title)|url_encode }}" target="_blank" rel="noopener">مشاوره سریع در واتساپ</a>
-          {% endif %}
-          <a class="btn btn-outline-light" href="{{ base_url_relative }}/quote">فرم پیش‌فاکتور</a>
+        <div class='cta-actions'>
+          <a class='btn btn-whatsapp' href='https://wa.me/{{ site.contact.whatsapp_intl }}?text={{ page.header.cta.whatsapp_text|default(page.title)|url_encode }}' target='_blank' rel='noopener'>مشاوره سریع در واتساپ</a>
+          <a class='btn btn-outline-light' href='{{ base_url_relative }}/quote' data-track='service_bottom_quote'>فرم پیش‌فاکتور</a>
         </div>
       </div>
     {% endif %}
