@@ -1,10 +1,41 @@
 {% extends 'partials/base.html.twig' %}
 
 {% block content %}
-  <div class="container">
-    <article class="page-card">
-      <h1>{{ page.title }}</h1>
-      <div>{{ page.content|raw }}</div>
-    </article>
-  </div>
+<div class="container">
+  <article class="page-card">
+    <h1>{{ page.title }}</h1>
+    <div>{{ page.content|raw }}</div>
+
+    {% if page.header.faqs %}
+      <section style="margin-top:32px; padding-top:24px; border-top:1px solid var(--border);">
+        <h2 style="margin:0 0 14px; font-size:20px;">سوالات متداول</h2>
+        {% for faq in page.header.faqs %}
+          <details style="border-bottom:1px solid var(--border); padding:10px 0;" {{ loop.first ? 'open' : '' }}>
+            <summary style="font-weight:700; cursor:pointer;">{{ faq.q }}</summary>
+            <p style="margin:8px 0 0; color:var(--ink-secondary); font-size:14px;">{{ faq.a }}</p>
+          </details>
+        {% endfor %}
+      </section>
+
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {% for faq in page.header.faqs %}
+          {
+            "@type": "Question",
+            "name": {{ faq.q|json_encode|raw }},
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": {{ faq.a|json_encode|raw }}
+            }
+          }{{ not loop.last ? ',' : '' }}
+          {% endfor %}
+        ]
+      }
+      </script>
+    {% endif %}
+  </article>
+</div>
 {% endblock %}
