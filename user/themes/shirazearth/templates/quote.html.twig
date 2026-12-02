@@ -1,0 +1,11 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block content %}
+<div class='container'>
+  <div class='page-card' style='max-width:720px;margin-left:auto;margin-right:auto'>
+    <h1>{{ page.title }}</h1>
+    <p style='color:var(--ink-secondary)'>{{ page.content|striptags }}</p>
+    {% include 'forms/form.html.twig' ignore missing %}
+  </div>
+</div>
+{% endblock %}

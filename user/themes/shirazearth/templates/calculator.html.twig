@@ -2,87 +2,69 @@
 
 {% block content %}
 <style>
-  .calc-wrap { padding: 36px 0 56px; }
-  .calc-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: start; }
-  .calc-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-sm);
-  }
-  .calc-field { margin-bottom: 18px; }
-  .calc-field label { display: block; font-weight: 700; margin-bottom: 8px; font-size: 14px; }
-  .calc-field select {
-    width: 100%; padding: 10px 14px; border: 1px solid var(--border);
-    border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; background: var(--bg);
-  }
-  .calc-check { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
-  .result-card {
-    background: var(--ink); color: #f8fafc; border-radius: var(--radius-lg);
-    padding: 28px; position: sticky; top: 96px;
-  }
-  .result-card h2 { margin: 0 0 14px; font-size: 20px; color: #fff; }
-  .result-price {
-    font-size: 26px; font-weight: 800; color: #fdba74; margin: 12px 0 18px;
-    padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.12);
-  }
-  .result-specs { list-style: none; padding: 0; margin: 0 0 22px; font-size: 14px; color: #cbd5e1; }
-  .result-specs li { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
-  @media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } }
+.calc-wrap{padding:36px 0 56px}
+.calc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.calc-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow-sm)}
+.calc-field{margin-bottom:18px}
+.calc-field label{display:block;font-weight:700;margin-bottom:8px;font-size:14px}
+.calc-field select{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-family:inherit;font-size:14px;background:var(--bg)}
+.calc-check{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer}
+.result-card{background:var(--ink);color:#f8fafc;border-radius:var(--radius-lg);padding:28px;position:sticky;top:96px}
+.result-card h2{margin:0 0 14px;font-size:20px;color:#fff}
+.result-price{font-size:22px;font-weight:800;color:#fdba74;margin:12px 0 18px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.result-specs{list-style:none;padding:0;margin:0 0 22px;font-size:14px;color:#cbd5e1}
+.result-specs li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
 </style>
 
-<div class="container calc-wrap">
-  <h1 style="margin:0 0 10px; font-size:28px;">{{ page.title }}</h1>
-  <p style="margin:0 0 28px; color:var(--ink-secondary); max-width:760px;">{{ page.content|striptags }}</p>
+<div class='container calc-wrap'>
+  <h1 style='margin:0 0 10px;font-size:28px'>{{ page.title }}</h1>
+  <p style='margin:0 0 28px;color:var(--ink-secondary);max-width:760px'>{{ page.content|striptags }}</p>
 
-  <div class="calc-grid">
-    <div class="calc-card">
-      <div class="calc-field">
-        <label for="projectType">نوع کاربری پروژه</label>
-        <select id="projectType">
-          <option value="residential">ساختمان مسکونی / اداری</option>
-          <option value="industrial">کارگاه / کارخانه صنعتی</option>
-          <option value="medical">مرکز درمانی / بیمارستان / اتاق سرور</option>
-          <option value="ev">ایستگاه شارژ خودرو برقی (EV)</option>
+  <div class='calc-grid'>
+    <div class='calc-card'>
+      <div class='calc-field'>
+        <label for='projectType'>نوع کاربری پروژه</label>
+        <select id='projectType'>
+          <option value='residential'>ساختمان مسکونی / اداری</option>
+          <option value='industrial'>کارگاه / کارخانه صنعتی</option>
+          <option value='medical'>مرکز درمانی / بیمارستان / اتاق سرور</option>
+          <option value='ev'>ایستگاه شارژ خودرو برقی (EV)</option>
         </select>
       </div>
-
-      <div class="calc-field">
-        <label for="soilType">نوع خاک منطقه (شیراز و فارس)</label>
-        <select id="soilType">
-          <option value="moist">خاک مرطوب و کشاورزی (مقاومت پایین)</option>
-          <option value="normal" selected>خاک معمولی و رسی (مقاومت متوسط)</option>
-          <option value="rocky">خاک سنگی، شنی یا خشک (مقاومت بالا)</option>
+      <div class='calc-field'>
+        <label for='soilType'>نوع خاک منطقه</label>
+        <select id='soilType'>
+          <option value='moist'>خاک مرطوب و کشاورزی (مقاومت پایین)</option>
+          <option value='normal' selected>خاک معمولی و رسی (مقاومت متوسط)</option>
+          <option value='rocky'>خاک سنگی، شنی یا خشک (مقاومت بالا)</option>
         </select>
       </div>
-
-      <div class="calc-field">
-        <label for="methodType">روش اجرای پیشنهادی</label>
-        <select id="methodType">
-          <option value="well">چاه ارت صفحه‌ای (صفحه مسی + بنتونیت)</option>
-          <option value="rod">سیستم ارت میله‌ای (میله راد تمام مس)</option>
+      <div class='calc-field'>
+        <label for='methodType'>روش اجرای پیشنهادی</label>
+        <select id='methodType'>
+          <option value='well'>چاه ارت صفحه‌ای (صفحه مسی + بنتونیت)</option>
+          <option value='rod'>سیستم ارت میله‌ای (میله راد تمام مس)</option>
         </select>
       </div>
-
-      <div class="calc-field">
-        <label class="calc-check">
-          <input type="checkbox" id="needCert" checked />
-          نیاز به تست نهایی و صدور تاییدیه رسمی وزارت کار دارم
-        </label>
+      <div class='calc-field'>
+        <label class='calc-check'><input type='checkbox' id='needCert' checked /> نیاز به تست نهایی و صدور تاییدیه رسمی وزارت کار دارم</label>
       </div>
     </div>
 
-    <div class="result-card">
-      <h2>برآورد فنی و هزینه تقریبی</h2>
-      <div class="result-price" id="estPrice">۱۸ تا ۲۴ میلیون تومان</div>
-      <ul class="result-specs" id="estSpecs"></ul>
-      <a id="waCalcBtn" class="btn btn-whatsapp" style="width:100%;" href="#" target="_blank" rel="noopener">
-        ارسال این مشخصات به واتساپ برای پیش‌فاکتور دقیق
-      </a>
+    <div class='result-card'>
+      <h2>برآورد فنی پروژه</h2>
+      <div class='result-price' id='estPrice'></div>
+      <ul class='result-specs' id='estSpecs'></ul>
+      <a id='waCalcBtn' class='btn btn-whatsapp' style='width:100%' href='#' target='_blank' rel='noopener'>ارسال مشخصات به واتساپ برای پیش‌فاکتور دقیق</a>
+      <p style='font-size:12px;color:#94a3b8;margin:12px 0 0'>قیمت نهایی پس از بررسی شرایط خاک و محل پروژه اعلام می‌شود.</p>
     </div>
   </div>
 </div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+  var pricing = {{ (page.header.pricing ?: {})|json_encode|raw }};
   var proj = document.getElementById('projectType');
   var soil = document.getElementById('soilType');
   var method = document.getElementById('methodType');
@@ -91,36 +73,39 @@ document.addEventListener('DOMContentLoaded', function () {
   var specsEl = document.getElementById('estSpecs');
   var waBtn = document.getElementById('waCalcBtn');
   var waPhone = '{{ site.contact.whatsapp_intl }}';
+  var used = false;
 
-  function updateEstimate() {
-    var baseMin = method.value === 'well' ? 16 : 12;
-    var baseMax = method.value === 'well' ? 22 : 17;
-    if (soil.value === 'rocky') { baseMin += 6; baseMax += 9; }
-    if (soil.value === 'moist') { baseMin -= 2; baseMax -= 2; }
-    if (proj.value === 'medical' || proj.value === 'industrial') { baseMin += 4; baseMax += 6; }
-    if (cert.checked) { baseMin += 2; baseMax += 3; }
+  function add(a, b) { return [a[0] + b[0], a[1] + b[1]]; }
 
-    var priceText = baseMin + ' تا ' + baseMax + ' میلیون تومان (تقریبی)';
-    priceEl.textContent = priceText;
-
+  function update() {
+    if (pricing.enabled) {
+      var r = method.value === 'well' ? pricing.well : pricing.rod;
+      if (soil.value === 'rocky') r = add(r, pricing.rocky);
+      if (soil.value === 'moist') r = add(r, pricing.moist);
+      if (proj.value === 'medical' || proj.value === 'industrial') r = add(r, pricing.heavy);
+      if (cert.checked) r = add(r, pricing.cert);
+      priceEl.textContent = r[0] + ' تا ' + r[1] + ' میلیون تومان (تقریبی)';
+    } else {
+      priceEl.textContent = 'قیمت دقیق پس از بررسی و ارسال پیش‌فاکتور';
+    }
     var specs = [
       'روش اجرا: ' + method.options[method.selectedIndex].text,
-      'هدف مقاومت استاندارد: ' + (proj.value === 'medical' ? 'زیر ۱ اهم' : 'زیر ۲ اهم'),
+      'هدف مقاومت: ' + (proj.value === 'medical' ? 'زیر ۱ اهم' : 'زیر ۲ اهم') + ' (بسته به الزام پروژه)',
       'مواد کاهنده پیشنهادی: ' + (soil.value === 'rocky' ? 'بنتونیت اکتیو + ژل کاهنده مقاومت' : 'بنتونیت استاندارد ارتینگ'),
-      'تاییدیه وزارت کار: ' + (cert.checked ? 'شامل تست کیوریتسو و صدور گزارش رسمی' : 'فقط اجرا و تست اولیه')
+      'تاییدیه: ' + (cert.checked ? 'شامل تست و گزارش رسمی' : 'فقط اجرا و تست اولیه')
     ];
-
     specsEl.innerHTML = specs.map(function (s) { return '<li>' + s + '</li>'; }).join('');
-    var msg = 'سلام، از ماشین‌حساب آنلاین شیراز ارت پیام می‌دهم:%0A' +
-      'کاربری: ' + proj.options[proj.selectedIndex].text + '%0A' +
-      'خاک: ' + soil.options[soil.selectedIndex].text + '%0A' +
-      'روش: ' + method.options[method.selectedIndex].text + '%0A' +
-      'تاییدیه وزارت کار: ' + (cert.checked ? 'بله' : 'خیر');
+    var msg = 'سلام، از ماشین‌حساب سایت شیراز ارت پیام می‌دهم:%0Aکاربری: ' + proj.options[proj.selectedIndex].text + '%0Aخاک: ' + soil.options[soil.selectedIndex].text + '%0Aروش: ' + method.options[method.selectedIndex].text + '%0Aتاییدیه: ' + (cert.checked ? 'بله' : 'خیر');
     waBtn.href = 'https://wa.me/' + waPhone + '?text=' + msg;
   }
 
-  [proj, soil, method, cert].forEach(function (el) { el.addEventListener('change', updateEstimate); });
-  updateEstimate();
+  [proj, soil, method, cert].forEach(function (el) {
+    el.addEventListener('change', function () {
+      update();
+      if (!used && window.seTrack) { used = true; window.seTrack('calculator_used', { page_path: location.pathname }); }
+    });
+  });
+  update();
 });
 </script>
 {% endblock %}

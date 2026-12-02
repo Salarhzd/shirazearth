@@ -1,6 +1,50 @@
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
+<style>
+.cta-band{background:var(--ink);color:#f8fafc;padding:40px 0;margin-top:48px}
+.cta-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+.cta-band h2{margin:0 0 8px;font-size:22px;color:#fff}
+.cta-band p{margin:0 0 16px;color:#cbd5e1;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;background:rgba(255,255,255,.07);border-radius:12px;padding:12px;font-size:13px;color:#e2e8f0}
+.steps li:before{content:counter(s,persian);display:block;font-weight:800;color:#fdba74;margin-bottom:4px}
+.quick-form{background:#fff;color:var(--ink);border-radius:16px;padding:20px}
+.quick-form input,.quick-form select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;margin-bottom:10px;background:#fff}
+.quick-form .msg{font-size:13px;margin:8px 0 0;color:#b91c1c}
+.site-footer{margin-top:0}
+.sticky-cta{display:none}
+@media(max-width:768px){.cta-grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.floating-wa{display:none}body{padding-bottom:64px}.sticky-cta{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;bottom:0;right:0;left:0;z-index:950;background:#fff;border-top:1px solid var(--border)}.sticky-cta a{padding:14px 4px;text-align:center;font-size:13px;font-weight:700;color:var(--ink)}.sticky-cta a.wa{background:var(--emerald);color:#fff}}
+</style>
+
+<section class='cta-band' aria-label='درخواست پیش‌فاکتور'>
+  <div class='container cta-grid'>
+    <div>
+      <h2>پیش‌فاکتور رایگان؛ فقط نام و شماره موبایل</h2>
+      <p>لیست اقلام یا نوع پروژه را بگویید؛ کارشناس شیراز ارت در ساعات کاری پاسخ می‌دهد.</p>
+      <ol class='steps'>
+        <li>ثبت درخواست</li>
+        <li>بررسی فنی و ارسال پیش‌فاکتور</li>
+        <li>تامین تجهیزات یا اجرا</li>
+        <li>تست و تاییدیه</li>
+      </ol>
+    </div>
+    <form id='quickForm' class='quick-form' novalidate>
+      <input name='fullname' placeholder='نام و نام خانوادگی' required>
+      <input name='phone' inputmode='tel' placeholder='شماره موبایل (۰۹...)' required>
+      <select name='service'>
+        <option>خرید تجهیزات ارتینگ</option>
+        <option>اجرای چاه ارت</option>
+        <option>تست و تاییدیه چاه ارت</option>
+        <option>صاعقه‌گیر</option>
+        <option>سرج ارستر</option>
+      </select>
+      <button class='btn btn-primary' style='width:100%' type='submit'>دریافت پیش‌فاکتور در واتساپ</button>
+      <p class='msg'></p>
+    </form>
+  </div>
+</section>
+
+<footer class='site-footer'>
+  <div class='container'>
+    <div class='footer-grid'>
       <div>
         <h4>{{ site.title }}</h4>
         <p>{{ site.about_short }}</p>
@@ -8,25 +52,52 @@
       <div>
         <h4>دسترسی سریع</h4>
         <ul>
-          <li><a href="{{ base_url_relative }}/services/cost-estimator">برآورد هزینه چاه ارت</a></li>
-          <li><a href="{{ base_url_relative }}/services/confirmation">تاییدیه چاه ارت وزارت کار</a></li>
-          <li><a href="{{ base_url_relative }}/services/test">تست مقاومت زمین</a></li>
-          <li><a href="{{ base_url_relative }}/store">فروشگاه تجهیزات ارتینگ</a></li>
+          <li><a href='{{ base_url_relative }}/services/cost-estimator'>برآورد هزینه چاه ارت</a></li>
+          <li><a href='{{ base_url_relative }}/services/confirmation'>تاییدیه چاه ارت وزارت کار</a></li>
+          <li><a href='{{ base_url_relative }}/store'>فروشگاه تجهیزات ارتینگ</a></li>
+          <li><a href='{{ base_url_relative }}/quote'>درخواست پیش‌فاکتور</a></li>
         </ul>
       </div>
       <div>
         <h4>ارتباط و شبکه‌ها</h4>
         <ul>
-          <li><a href="tel:{{ site.contact.phone_intl }}" dir="ltr">{{ site.contact.phone }}</a></li>
-          <li><a href="https://wa.me/{{ site.contact.whatsapp_intl }}" target="_blank" rel="noopener">واتساپ: {{ site.contact.whatsapp }}</a></li>
-          <li><a href="{{ site.social.instagram }}" target="_blank" rel="noopener">اینستاگرام</a> · <a href="{{ site.social.telegram }}" target="_blank" rel="noopener">تلگرام</a> · <a href="{{ site.social.aparat }}" target="_blank" rel="noopener">آپارات</a></li>
-          <li><a href="{{ base_url_relative }}/admin">پنل مدیریت</a></li>
+          <li><a href='tel:{{ site.contact.phone_intl }}' dir='ltr'>{{ site.contact.phone }}</a></li>
+          <li><a href='https://wa.me/{{ site.contact.whatsapp_intl }}' target='_blank' rel='noopener'>واتساپ: {{ site.contact.whatsapp }}</a></li>
+          <li><a href='{{ site.social.instagram }}' target='_blank' rel='noopener'>اینستاگرام</a> · <a href='{{ site.social.telegram }}' target='_blank' rel='noopener'>تلگرام</a> · <a href='{{ site.social.aparat }}' target='_blank' rel='noopener'>آپارات</a></li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; {{ "now"|date("Y") }} {{ site.title }} — تمامی حقوق محفوظ است.</span>
-      <span dir="ltr">earthshiraz.ir</span>
+    <div class='footer-bottom'>
+      <span>&copy; {{ 'now'|date('Y') }} {{ site.title }} — تمامی حقوق محفوظ است.</span>
+      <span dir='ltr'>earthshiraz.ir</span>
     </div>
   </div>
 </footer>
+
+<nav class='sticky-cta' aria-label='دسترسی سریع'>
+  <a href='tel:{{ site.contact.phone_intl }}'>تماس</a>
+  <a class='wa' href='https://wa.me/{{ site.contact.whatsapp_intl }}' target='_blank' rel='noopener'>واتساپ</a>
+  <a href='{{ base_url_relative }}/quote' data-track='sticky_quote'>پیش‌فاکتور</a>
+</nav>
+
+{% set ga = config.get('analytics.ga4_id') %}
+{% if ga %}
+<script async src='https://www.googletagmanager.com/gtag/js?id={{ ga }}'></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ ga }}');</script>
+{% endif %}
+
+<script>
+(function(){
+  var f=document.getElementById('quickForm');if(!f)return;
+  var m=f.querySelector('.msg'),d='۰۱۲۳۴۵۶۷۸۹';
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var p=f.phone.value.replace(/[۰-۹]/g,function(c){return d.indexOf(c)}).replace(/[\s-]/g,'');
+    if(!/^09\d{9}$/.test(p)){m.textContent='شماره موبایل را به شکل 09xxxxxxxxx وارد کنید.';return}
+    m.textContent='';
+    var t='سلام، '+f.fullname.value+' هستم. شماره تماس: '+p+'. درخواست پیش‌فاکتور: '+f.service.value;
+    if(window.seTrack)window.seTrack('generate_lead',{lead_source:'footer_quick_form',service:f.service.value});
+    window.open('https://wa.me/{{ site.contact.whatsapp_intl }}?text='+encodeURIComponent(t),'_blank');
+  });
+})();
+</script>
