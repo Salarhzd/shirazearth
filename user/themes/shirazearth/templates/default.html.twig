@@ -4,6 +4,25 @@
 <div class="container">
   <article class="page-card">
     <h1>{{ page.title }}</h1>
+
+    {% if page.header.cta %}
+      <div style="margin:18px 0 24px; padding:18px 20px; border-radius:14px; background:var(--surface-soft, #f4f7f5); border:1px solid var(--border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+        <div style="flex:1 1 280px;">
+          <strong style="display:block; font-size:16px; margin-bottom:4px;">{{ page.header.cta.title }}</strong>
+          <span style="font-size:14px; color:var(--ink-secondary);">{{ page.header.cta.subtitle }}</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          {% if site.whatsapp %}
+            <a class="btn btn-primary" href="https://wa.me/{{ site.whatsapp|replace({'+':'', ' ':''}) }}?text={{ page.header.cta.whatsapp_text|default(page.title)|url_encode }}" target="_blank" rel="noopener">ارسال عکس در واتساپ</a>
+          {% endif %}
+          {% if site.phone %}
+            <a class="btn btn-outline" href="tel:{{ site.phone }}">تماس مستقیم</a>
+          {% endif %}
+          <a class="btn btn-outline" href="{{ base_url_relative }}/quote">ثبت درخواست پیش‌فاکتور</a>
+        </div>
+      </div>
+    {% endif %}
+
     <div>{{ page.content|raw }}</div>
 
     {% if page.header.faqs %}
@@ -35,6 +54,21 @@
         ]
       }
       </script>
+    {% endif %}
+
+    {% if page.header.cta %}
+      <div style="margin-top:32px; padding:22px; border-radius:14px; background:var(--brand-dark, #0f2e24); color:#fff; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+        <div style="flex:1 1 280px;">
+          <strong style="display:block; font-size:17px; margin-bottom:4px;">{{ page.header.cta.bottom_title|default('همین امروز هماهنگ کنید') }}</strong>
+          <span style="font-size:14px; opacity:.9;">{{ page.header.cta.bottom_subtitle|default('عکس تابلو برق یا محل پروژه را در واتساپ بفرستید تا همان روز برآورد هزینه و زمان بازدید اعلام شود.') }}</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          {% if site.whatsapp %}
+            <a class="btn btn-primary" href="https://wa.me/{{ site.whatsapp|replace({'+':'', ' ':''}) }}?text={{ page.header.cta.whatsapp_text|default(page.title)|url_encode }}" target="_blank" rel="noopener">مشاوره سریع در واتساپ</a>
+          {% endif %}
+          <a class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,.4);" href="{{ base_url_relative }}/quote">فرم پیش‌فاکتور</a>
+        </div>
+      </div>
     {% endif %}
   </article>
 </div>
