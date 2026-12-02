@@ -20,6 +20,7 @@ cta:
 - **[تست چاه ارت با دستگاه کالیبره](/services/test):** سه‌سیمه، دو سیمهٔ پریزی و کلمپی همراه گزارش مکتوب.
 - **[تاییدیه چاه ارت در شیراز](/services/confirmation):** بازدید، تست و گزارش فنی برای پرونده ایمنی یا نظام مهندسی.
 - **[اجرای چاه ارت زیر ۲ اهم](/services/under-two-ohm):** طراحی و اجرای استاندارد برای ساختمان، کارگاه و اتاق سرور.
+- **[پرسش‌های متداول](/services/faq):** پاسخ کوتاه به پرسش‌های رایج چاه ارت، سرج ارستر و صاعقه‌گیر.
 
 ## خودروهای برقی (EV)
 
@@ -35,6 +36,9 @@ cta:
 
 - [روش‌های تست چاه ارت و مقاومت خاک](/articles/earth-resistance-test-methods)
 - [انواع الکترود زمین](/articles/earth-electrode-types)
+- [ارت مشترک و همبندی هم‌پتانسیل](/articles/common-earthing-system-bonding)
+- [مراحل طراحی و مشاوره ارتینگ](/articles/earthing-design-process)
+- [نگهداری و بازرسی دوره‌ای چاه ارت](/articles/earth-maintenance-inspection)
 - [تفاوت تایپ ۱، ۲ و ۳ سرج ارستر](/articles/surge-arrester-types)
 - [عوامل هزینهٔ چاه ارت](/articles/earth-well-cost-factors)
 

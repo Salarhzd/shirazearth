@@ -27,6 +27,32 @@
 
     <div>{{ page.content|raw }}</div>
 
+    {% if page.header.bom|length %}
+      {% set bom_total = 0 %}
+      <h2>{{ page.header.bom_title|default('جدول اقلام') }}</h2>
+      <table>
+        <thead><tr><th>ردیف</th><th>شرح</th><th>تعداد</th><th>واحد</th><th>قیمت واحد (تومان)</th><th>جمع (تومان)</th></tr></thead>
+        <tbody>
+          {% for row in page.header.bom %}
+            {% set line = (row.price and row.qty) ? (row.qty * row.price) : 0 %}
+            {% set bom_total = bom_total + line %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ row.name }}</td>
+              <td>{{ row.qty }}</td>
+              <td>{{ row.unit }}</td>
+              <td>{{ row.price ? row.price|number_format(0, '.', ',') : 'استعلام' }}</td>
+              <td>{{ line ? line|number_format(0, '.', ',') : '—' }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+        {% if bom_total %}
+          <tfoot><tr><th colspan='5'>جمع کل اقلام</th><th>{{ bom_total|number_format(0, '.', ',') }}</th></tr></tfoot>
+        {% endif %}
+      </table>
+      {% if page.header.bom_note %}<p>{{ page.header.bom_note }}</p>{% endif %}
+    {% endif %}
+
     {% if page.header.faqs %}
       <section class='faq-section'>
         <h2>سوالات متداول</h2>
