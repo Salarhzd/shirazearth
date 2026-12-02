@@ -1,0 +1,56 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block content %}
+<style>
+  .article-wrap { max-width: 840px; margin: 32px auto 48px; }
+  .breadcrumb { font-size: 13px; color: var(--ink-muted); margin-bottom: 16px; }
+  .breadcrumb a { color: var(--ink-secondary); }
+  .article-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 36px; box-shadow: var(--shadow-sm);
+  }
+  .article-meta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; font-size: 13px; color: var(--ink-muted); }
+  .article-cat { background: var(--accent-soft); color: var(--accent); padding: 3px 12px; border-radius: 999px; font-weight: 600; }
+  .article-card h1 { margin: 0 0 20px; font-size: clamp(22px, 3vw, 30px); line-height: 1.45; }
+  .article-body { font-size: 15.5px; line-height: 1.95; color: var(--ink-secondary); }
+  .article-body h2 { color: var(--ink); font-size: 20px; margin: 28px 0 10px; }
+  .article-body ul, .article-body ol { padding-right: 22px; }
+  .article-cta {
+    margin-top: 32px; padding: 22px; border-radius: var(--radius-md);
+    background: var(--accent-soft); border: 1px solid #fed7aa;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  @media (max-width: 640px) { .article-card { padding: 22px; } }
+</style>
+
+<div class="container">
+  <div class="article-wrap">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="{{ home_url }}">صفحه اصلی</a> /
+      <a href="{{ base_url_relative }}/articles">مقالات و وبلاگ</a> /
+      <span>{{ page.title }}</span>
+    </nav>
+
+    <article class="article-card">
+      <div class="article-meta">
+        {% if page.header.taxonomy.category %}
+          <span class="article-cat">{{ page.header.taxonomy.category|first }}</span>
+        {% endif %}
+        <span>{{ page.header.reading_time|default('۵ دقیقه مطالعه') }}</span>
+        <span>نویسنده: {{ site.title }}</span>
+      </div>
+      <h1>{{ page.title }}</h1>
+      <div class="article-body">
+        {{ page.content|raw }}
+      </div>
+      <div class="article-cta">
+        <div>
+          <strong style="display:block; color:var(--ink);">نیاز به مشاوره یا اجرای پروژه در شیراز و فارس دارید؟</strong>
+          <span style="font-size:13.5px; color:var(--ink-secondary);">کارشناسان شیراز ارت آماده پاسخگویی و برآورد هزینه هستند.</span>
+        </div>
+        <a class="btn btn-primary" href="{{ base_url_relative }}/contact">درخواست مشاوره رایگان</a>
+      </div>
+    </article>
+  </div>
+</div>
+{% endblock %}

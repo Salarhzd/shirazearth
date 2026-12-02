@@ -1,0 +1,102 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block content %}
+<style>
+  .blog-hero { padding: 36px 0 20px; }
+  .blog-hero h1 { margin: 0 0 8px; font-size: 28px; font-weight: 800; }
+  .blog-hero p { margin: 0; color: var(--ink-secondary); max-width: 720px; }
+  .blog-controls {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 14px; margin: 24px 0; padding: 14px 16px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius-md);
+  }
+  .blog-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .blog-tab {
+    background: var(--surface-alt); color: var(--ink-secondary); border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 999px; font-family: inherit; font-size: 13px;
+    font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+  }
+  .blog-tab.active, .blog-tab:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .blog-search {
+    min-width: 220px; padding: 8px 14px; border: 1px solid var(--border);
+    border-radius: 999px; font-family: inherit; font-size: 13.5px; background: var(--bg);
+  }
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 48px; }
+  .post-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 22px; display: flex; flex-direction: column; gap: 10px;
+    box-shadow: var(--shadow-sm); transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .post-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .post-meta { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--ink-muted); }
+  .post-cat { background: var(--accent-soft); color: var(--accent); padding: 3px 10px; border-radius: 999px; font-weight: 600; }
+  .post-card h2 { margin: 4px 0 0; font-size: 17px; line-height: 1.5; }
+  .post-card h2 a { color: var(--ink); }
+  .post-card h2 a:hover { color: var(--accent); }
+  .post-excerpt { margin: 0; font-size: 13.5px; color: var(--ink-secondary); line-height: 1.75; }
+  .post-more { margin-top: auto; padding-top: 12px; font-size: 13.5px; font-weight: 700; color: var(--accent); }
+  @media (max-width: 992px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .blog-grid { grid-template-columns: 1fr; } .blog-search { width: 100%; } }
+</style>
+
+<div class="container">
+  <section class="blog-hero">
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.content|striptags }}</p>
+  </section>
+
+  <div class="blog-controls">
+    <div class="blog-tabs" id="blogTabs">
+      <button type="button" class="blog-tab active" data-cat="all">همه مطالب</button>
+      <button type="button" class="blog-tab" data-cat="ارتینگ">اجرای چاه ارت</button>
+      <button type="button" class="blog-tab" data-cat="صاعقه‌گیر">صاعقه‌گیر</button>
+      <button type="button" class="blog-tab" data-cat="قوانین">قوانین و استانداردها</button>
+      <button type="button" class="blog-tab" data-cat="آموزش">آموزش و ویدیو</button>
+    </div>
+    <input type="text" id="blogSearch" class="blog-search" placeholder="جستجو در مقالات..." aria-label="جستجو در مقالات" />
+  </div>
+
+  <div class="blog-grid" id="blogGrid">
+    {% for post in page.collection() %}
+      {% set cat = post.header.taxonomy.category|first|default('آموزش') %}
+      <article class="post-card" data-cat="{{ cat }}" data-search="{{ post.title }} {{ post.summary|striptags }}">
+        <div class="post-meta">
+          <span class="post-cat">{{ cat }}</span>
+          <span>{{ post.header.reading_time|default('۵ دقیقه مطالعه') }}</span>
+        </div>
+        <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
+        <p class="post-excerpt">{{ post.summary(160)|striptags }}</p>
+        <a class="post-more" href="{{ post.url }}">مطالعه مقاله ←</a>
+      </article>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var tabs = document.querySelectorAll('#blogTabs .blog-tab');
+  var search = document.getElementById('blogSearch');
+  var cards = document.querySelectorAll('#blogGrid .post-card');
+  var activeCat = 'all';
+
+  function filterPosts() {
+    var q = (search.value || '').trim().toLowerCase();
+    cards.forEach(function (c) {
+      var mCat = activeCat === 'all' || c.dataset.cat === activeCat;
+      var mTxt = !q || (c.dataset.search || '').toLowerCase().indexOf(q) !== -1;
+      c.style.display = (mCat && mTxt) ? 'flex' : 'none';
+    });
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.classList.remove('active'); });
+      t.classList.add('active');
+      activeCat = t.dataset.cat;
+      filterPosts();
+    });
+  });
+  if (search) search.addEventListener('input', filterPosts);
+});
+</script>
+{% endblock %}
