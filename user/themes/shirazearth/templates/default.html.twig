@@ -6,19 +6,19 @@
     <h1>{{ page.title }}</h1>
 
     {% if page.header.cta %}
-      <div style="margin:18px 0 24px; padding:18px 20px; border-radius:14px; background:var(--surface-soft, #f4f7f5); border:1px solid var(--border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
-        <div style="flex:1 1 280px;">
-          <strong style="display:block; font-size:16px; margin-bottom:4px;">{{ page.header.cta.title }}</strong>
-          <span style="font-size:14px; color:var(--ink-secondary);">{{ page.header.cta.subtitle }}</span>
+      <div class="cta-banner">
+        <div class="cta-banner-copy">
+          <strong class="cta-banner-title">{{ page.header.cta.title }}</strong>
+          <span class="cta-banner-sub">{{ page.header.cta.subtitle }}</span>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <div class="cta-actions">
           {% if site.whatsapp %}
-            <a class="btn btn-primary" href="https://wa.me/{{ site.whatsapp|replace({'+':'', ' ':''}) }}?text={{ page.header.cta.whatsapp_text|default(page.title)|url_encode }}" target="_blank" rel="noopener">ارسال عکس در واتساپ</a>
+            <a class="btn btn-whatsapp" href="https://wa.me/{{ site.whatsapp|replace({'+':'', ' ':''}) }}?text={{ page.header.cta.whatsapp_text|default(page.title)|url_encode }}" target="_blank" rel="noopener">ارسال عکس در واتساپ</a>
           {% endif %}
           {% if site.phone %}
             <a class="btn btn-outline" href="tel:{{ site.phone }}">تماس مستقیم</a>
           {% endif %}
-          <a class="btn btn-outline" href="{{ base_url_relative }}/quote">ثبت درخواست پیش‌فاکتور</a>
+          <a class="btn btn-primary" href="{{ base_url_relative }}/quote">درخواست پیش‌فاکتور</a>
         </div>
       </div>
     {% endif %}
@@ -26,12 +26,12 @@
     <div>{{ page.content|raw }}</div>
 
     {% if page.header.faqs %}
-      <section style="margin-top:32px; padding-top:24px; border-top:1px solid var(--border);">
-        <h2 style="margin:0 0 14px; font-size:20px;">سوالات متداول</h2>
+      <section class="faq-section">
+        <h2>سوالات متداول</h2>
         {% for faq in page.header.faqs %}
-          <details style="border-bottom:1px solid var(--border); padding:10px 0;" {{ loop.first ? 'open' : '' }}>
-            <summary style="font-weight:700; cursor:pointer;">{{ faq.q }}</summary>
-            <p style="margin:8px 0 0; color:var(--ink-secondary); font-size:14px;">{{ faq.a }}</p>
+          <details class="faq-item" {{ loop.first ? 'open' : '' }}>
+            <summary>{{ faq.q }}</summary>
+            <p>{{ faq.a }}</p>
           </details>
         {% endfor %}
       </section>
@@ -57,16 +57,16 @@
     {% endif %}
 
     {% if page.header.cta %}
-      <div style="margin-top:32px; padding:22px; border-radius:14px; background:var(--brand-dark, #0f2e24); color:#fff; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
-        <div style="flex:1 1 280px;">
-          <strong style="display:block; font-size:17px; margin-bottom:4px;">{{ page.header.cta.bottom_title|default('همین امروز هماهنگ کنید') }}</strong>
-          <span style="font-size:14px; opacity:.9;">{{ page.header.cta.bottom_subtitle|default('عکس تابلو برق یا محل پروژه را در واتساپ بفرستید تا همان روز برآورد هزینه و زمان بازدید اعلام شود.') }}</span>
+      <div class="cta-banner cta-banner--dark">
+        <div class="cta-banner-copy">
+          <strong class="cta-banner-title">{{ page.header.cta.bottom_title|default('همین امروز هماهنگ کنید') }}</strong>
+          <span class="cta-banner-sub">{{ page.header.cta.bottom_subtitle|default('عکس تابلو برق یا محل پروژه را در واتساپ بفرستید تا همان روز برآورد هزینه و زمان بازدید اعلام شود.') }}</span>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <div class="cta-actions">
           {% if site.whatsapp %}
-            <a class="btn btn-primary" href="https://wa.me/{{ site.whatsapp|replace({'+':'', ' ':''}) }}?text={{ page.header.cta.whatsapp_text|default(page.title)|url_encode }}" target="_blank" rel="noopener">مشاوره سریع در واتساپ</a>
+            <a class="btn btn-whatsapp" href="https://wa.me/{{ site.whatsapp|replace({'+':'', ' ':''}) }}?text={{ page.header.cta.whatsapp_text|default(page.title)|url_encode }}" target="_blank" rel="noopener">مشاوره سریع در واتساپ</a>
           {% endif %}
-          <a class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,.4);" href="{{ base_url_relative }}/quote">فرم پیش‌فاکتور</a>
+          <a class="btn btn-outline-light" href="{{ base_url_relative }}/quote">فرم پیش‌فاکتور</a>
         </div>
       </div>
     {% endif %}
