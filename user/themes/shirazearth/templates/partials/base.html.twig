@@ -6,25 +6,52 @@
   <title>{% if header.title %}{{ header.title|e('html') }} | {% endif %}{{ site.title|e('html') }}</title>
   <meta name="description" content="{{ page.header.metadata.description ?: site.metadata.description }}" />
   <meta name="keywords" content="{{ page.header.metadata.keywords ?: site.metadata.keywords }}" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="{{ site.domain }}{{ page.url }}" />
   <link rel="alternate" href="{{ site.domain }}{{ page.url }}" hreflang="fa-IR" />
   <link rel="alternate" href="{{ site.en_domain }}{{ page.url }}" hreflang="en-US" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+
+  {# Open Graph & Social SEO #}
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:type" content="{{ page.template == 'item' ? 'article' : 'website' }}" />
+  <meta property="og:title" content="{% if header.title %}{{ header.title|e('html') }} | {% endif %}{{ site.title|e('html') }}" />
+  <meta property="og:description" content="{{ page.header.metadata.description ?: site.metadata.description }}" />
+  <meta property="og:url" content="{{ site.domain }}{{ page.url }}" />
+  <meta property="og:site_name" content="{{ site.title }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{% if header.title %}{{ header.title|e('html') }} | {% endif %}{{ site.title|e('html') }}" />
+  <meta name="twitter:description" content="{{ page.header.metadata.description ?: site.metadata.description }}" />
+
   {% do assets.addCss('theme://css/style.css', 100) %}
   {{ assets.css()|raw }}
 
+  {# LocalBusiness + Organization JSON-LD for Shiraz & Fars Local SEO #}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@id": "{{ site.domain }}/#organization",
-    "@type": "Organization",
+    "@type": "LocalBusiness",
+    "@id": "{{ site.domain }}/#localbusiness",
     "name": "{{ site.title }}",
+    "description": "{{ site.metadata.description }}",
     "url": "{{ site.domain }}/",
-    "contactPoint": [{
-      "@type": "ContactPoint",
-      "telephone": "{{ site.contact.phone_intl }}",
-      "contactType": "sales",
-      "areaServed": ["IR"]
-    }]
+    "telephone": "{{ site.contact.phone_intl }}",
+    "email": "{{ site.contact.email }}",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{ site.contact.address }}",
+      "addressLocality": "شیراز",
+      "addressRegion": "فارس",
+      "addressCountry": "IR"
+    },
+    "areaServed": ["شیراز", "استان فارس", "بوشهر", "هرمزگان", "ایران"],
+    "sameAs": [
+      "{{ site.social.instagram }}",
+      "{{ site.social.telegram }}",
+      "{{ site.social.aparat }}",
+      "{{ site.social.linkedin }}"
+    ]
   }
   </script>
 </head>
