@@ -1,0 +1,8 @@
+enabled: true
+route: '/sitemap'
+ignores:
+  - /admin
+  - /search
+  - /error
+changefreq: weekly
+priority: 0.8
