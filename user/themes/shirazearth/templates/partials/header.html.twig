@@ -1,3 +1,7 @@
+<style>
+.header-phone{font-weight:700;font-size:14px;color:var(--ink);white-space:nowrap}
+@media(max-width:1100px){.header-phone{display:none}}
+</style>
 <header class='site-header'>
   <div class='container header-inner'>
     <a class='brand' href='{{ home_url }}'>
@@ -26,6 +30,7 @@
     </nav>
 
     <div class='header-actions'>
+      <a class='header-phone' href='tel:{{ site.contact.phone_intl }}' dir='ltr'>{{ site.contact.phone }}</a>
       <a class='btn btn-primary' href='{{ base_url_relative }}/quote' data-track='header_quote'>پیش‌فاکتور رایگان</a>
       <button type='button' id='menuToggle' class='menu-toggle' aria-label='باز و بسته کردن منو' aria-controls='mainNav' aria-expanded='false'>☰</button>
     </div>

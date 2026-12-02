@@ -9,7 +9,7 @@
         <h1>{{ page.header.hero.title }}</h1>
         <p>{{ page.header.hero.subtitle }}</p>
         <div class='hero-cta'>
-          <a class='btn btn-primary' href='{{ base_url_relative }}/services/cost-estimator' data-track='hero_estimator'>برآورد هزینه و مشاوره</a>
+          <a class='btn btn-primary' href='{{ base_url_relative }}/services/earthing-cost' data-track='hero_cost'>هزینه و پیش‌فاکتور چاه ارت</a>
           <a class='btn btn-outline' href='{{ base_url_relative }}/store' data-track='hero_store'>مشاهده تجهیزات ارتینگ</a>
         </div>
         <div class='hero-metrics'>
@@ -55,7 +55,7 @@
       <div class='section-head'>
         <div>
           <h2>خدمات تخصصی ارتینگ و ایمنی برق</h2>
-          <p>از طراحی و برآورد هزینه تا اجرا، تست و صدور تاییدیه</p>
+          <p>از طراحی و برآورد هزینه تا اجرا، تست و پیگیری تاییدیه</p>
         </div>
         <a href='{{ base_url_relative }}/services'>همه خدمات ←</a>
       </div>
@@ -105,7 +105,7 @@
       <div class='section-head'>
         <div>
           <h2>مقالات و راهنمای فنی</h2>
-          <p>آموزش‌های کاربردی و آیین‌نامه‌های استاندارد اتصال به زمین</p>
+          <p>آموزش‌های کاربردی دربارهٔ تست، هزینه و انتخاب روش اجرا</p>
         </div>
         <a href='{{ base_url_relative }}/articles'>آرشیو مقالات ←</a>
       </div>
@@ -125,12 +125,13 @@
     </div>
   </section>
 
+  {% if page.header.featured_projects|length %}
   <section class='section'>
     <div class='container'>
       <div class='section-head'>
         <div>
           <h2>بخشی از سوابق و پروژه‌ها</h2>
-          <p>همکاری با مراکز صنعتی، درمانی، اداری و نیروگاهی</p>
+          <p>پروژه‌های واقعی با محل و سال اجرا</p>
         </div>
         <a href='{{ base_url_relative }}/projects/execution-and-sales'>مشاهده همه سوابق ←</a>
       </div>
@@ -144,6 +145,7 @@
       </div>
     </div>
   </section>
+  {% endif %}
 
   <section class='section'>
     <div class='container grid-2'>
